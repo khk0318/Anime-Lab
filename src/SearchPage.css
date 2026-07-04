@@ -1,0 +1,33 @@
+.search-result {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.result-card {
+    /* カードの要素を知縮ませない */
+    flex-shrink: 0;
+    height: 250px;
+    width: 180px;
+    border-radius: 5px;
+    background: rgba(255,255,255,0.3);
+    border: 3px solid rgba(255,255,255,0.08);
+    /* おしゃれに見せる？ */
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 10px rgba(255,255,255,0.1),
+                inset 0 1px 1px rgba(255,255,255,0.2);
+    
+}  
+
+/* 枠の中にある写真の設定 */
+.result-image {
+    width: 100%;
+    height: 100%;
+    /* 写真を全部移さないで切り取り→無理な縮尺を無くし画質上げる */
+    object-fit: cover;
+    filter: brightness(90%);
+}
+
+.search-title {
+    font-size: 20px;
+}

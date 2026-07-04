@@ -1,0 +1,113 @@
+.header {
+  position: fixed;
+  top: 0;
+  width: 95%;
+  padding: 15px 30px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  /* 違うタグ同士の間を離す */
+  justify-content: space-between;
+
+  /* 最初は透明 */
+  background: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent);
+  transition: background 0.4s;
+}
+
+/* スクロール後 */
+.header-black {
+  background-color: #111;
+}
+
+.header-title {
+  text-decoration: none;
+}
+
+/* ロゴ */
+.logo {
+  color: #09e5da;
+  font-size: 26px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  right: 30px;
+}
+
+
+
+.profile-image {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+
+.search-box {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.search {
+  color: white;
+  border: none;
+  width: 220px;
+  height: 20px;
+  background-color:#383535;
+  border-radius: 5px;
+  /* 半透明 */
+  background: rgba(255, 255, 255, 0.1);
+  /* 背景をぼかす */
+  backdrop-filter: blur(10px);
+}
+
+.user-area {
+  position: relative;
+ align-items: center;
+ display: flex;
+}
+
+.login-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  border-left: 2px solid white;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.menu button {
+  top: 50%;
+  font-size: 10px;
+  width: 70px;
+  background: none;
+  margin: none;
+  color: white;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  margin-left: 7px;
+  
+}
+
+
+
+
+
+
+

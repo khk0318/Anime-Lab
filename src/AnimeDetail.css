@@ -1,0 +1,64 @@
+.sub-title {
+    display: flex;
+}
+
+
+.comment-section {
+    margin-top: 40px;
+    padding: 20px;
+}
+
+.comment-section h2 {
+    margin-bottom: 20px;
+    font-size: 32px;
+}
+
+.comment-input {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.comment-input textarea {
+    flex: 1;
+    height: 20px;
+    background: #1b1b1b;
+    color: white;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 12px;
+    resize: both;
+    font-size: 16px;
+}
+
+.comment-input button {
+    width: 100px;
+    border: none;
+    border-radius: 10px;
+    background: #e50914;
+    color: white;
+    font-weight: bold;
+    cursor: default;
+}
+
+.comment-input button:hover {
+    opacity: 0.8;
+}
+
+.comment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.comment-card {
+    background: #181818;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid #2a2a2a;
+}
+
+.comment-card p {
+    margin: 0;
+    line-height: 1.5;
+}

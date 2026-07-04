@@ -1,0 +1,208 @@
+body {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding-top: 70px;
+  background-color: #0b0b0b;
+  color: white;
+  font-family: "Helvetica Neue", sans-serif;
+}
+
+.title {
+  margin-left: 68px;
+  margin-top: 50px;
+}
+
+.pickup-turn {
+  position: relative;
+  width: 100%;
+  height: 500px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  perspective: 1200px;
+  overflow: hidden;
+}
+
+.pickup-card {
+  position: absolute;
+  transition: all 0.8s ease;
+}
+
+.pickup-card img {
+  width: 200px;
+  border-radius: 16px;
+}
+
+.pos-0 {
+  transform: translateX(0)
+             scale(1.2)
+             rotateY(0deg);
+
+  z-index: 10;
+}
+
+.pos--1 {
+  transform: translateX(-250px)
+              scale(0.8)
+              rotateY(35deg);
+  
+  opacity: 0.7;
+
+  z-index: 5;
+}
+
+.pos-1 {
+  transform: translateX(250px)
+              scale(0.8)
+              rotateY(-35deg);
+
+  opacity: 0.7;
+
+  z-index: 5;
+}
+
+.pos--2 {
+  transform: translateX(-450px)
+             scale(0.6);
+
+  opacity: 0.3;
+             
+}
+
+.pos-2 {
+  transform: translateX(450px)
+             scale(0.6);
+
+  opacity: 0.3;
+}
+
+
+
+/* おすすめ */
+.recommend {
+  padding: 20px;
+}
+
+
+
+
+.recommend-anime img {
+    border-radius: 12px;
+  border: 2px solid white;
+  width: 300px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.anime-info {
+  display: flex;
+  flex-direction: column;
+  margin-left: 40px;
+}
+
+.overview {
+  font-size: 20px;
+  max-width: 100%;
+}
+
+.slider {
+  /* ↓枠から出た部分を隠す */
+  overflow: hidden;
+  width: 100%;
+}
+
+.font {
+  font-family: "Sacramento", cursive;
+  font-weight: 500;
+  font-size: 40px;
+  font-style: normal;
+}
+
+/* 横スクロール */
+.grid {
+  /* ↓横に並び替え */
+  display: flex; 
+  /* ↓カードの感覚 */
+  gap: 20px; 
+  height: 350px;
+  /* linear → 一定速度で　　infinite → 永遠 */
+  animation: scrollAnime 40s linear infinite;
+  /* padding-right: 20px; */
+  width: max-content;
+}
+
+
+.grid:hover {
+  /* 選択時スクロールを止める */
+  animation-play-state: paused;
+}
+
+/* カードが横にスクロールする */
+@keyframes scrollAnime {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.card {
+  position: relative;
+  min-width: 180px;
+  /*要素を縮ませない*/
+  flex-shrink: 0;
+  /* ↓拡大(transform)の時0.3sかける　 */
+  transition: transform 0.3s ease;
+}
+
+/* ホバー演出 ズームアッﾌﾟ */
+.card:hover {
+  /*ホバー時の倍率*/
+  transform: scale(1.08);
+}
+
+.card img {
+  border: 2px solid silver;
+  width: 100%;
+  height: 270px;
+  /*アスペクト比を自然にする*/
+  object-fit: cover;
+  display: block;
+  /*境界半径　つまり画像のふちを丸くする*/
+  border-radius: 10px;
+}
+
+
+/*グラデーション*/
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.card:hover .overlay {
+  opacity: 1;
+}
+
+.card-title {
+  /*　↓親:rerativeに対してabsoluteにすることで相対位置
+  　　　カードの大きさは全要素入るため、absoluteにすることで
+  　　　親要素から抜け出し、カードの大きさも変わる*/
+  margin-top:10px;
+  position:absolute;
+  width: 100%;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+  z-index: 2;
+}
